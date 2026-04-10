@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Certificados Profesionales</title>
+    <link rel="stylesheet" href="cert-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="no-print admin-panel">
+        <h2>Configuración del Certificado</h2>
+        <div class="form-container">
+            <div class="input-group">
+                <label>Nombre del Graduado</label>
+                <input type="text" id="inputNombre" placeholder="Ej: Elias Jesús Orué">
+            </div>
+            <div class="input-group">
+                <label>Nombre del Curso</label>
+                <input type="text" id="inputCurso" placeholder="Ej: Ingeniería en Sistemas">
+            </div>
+            <div class="input-group">
+                <label>Fecha de Emisión</label>
+                <input type="date" id="inputFecha">
+            </div>
+        </div>
+        <button class="btn-download" onclick="window.print()">💾 Generar PDF / Imprimir</button>
+    </div>
+
+    <div id="certificado-viewport">
+        <div class="certificado-canvas">
+            <div class="border-gold">
+                <div class="main-content">
+                    <header>
+                        <div class="decoration-top">◈ ◇ ◈</div>
+                        <h1 class="titulo-principal">Certificado de Logro</h1>
+                    </header>
+
+                    <section class="body-text">
+                        <p class="txt-light">Se otorga con distinción especial a:</p>
+                        <h2 id="displayNombre">NOMBRE DEL ESTUDIANTE</h2>
+                        
+                        <div class="course-info">
+                            <p class="txt-light">Por haber demostrado excelencia académica y completar satisfactoriamente los requisitos del programa:</p>
+                            <h3 id="displayCurso">CURSO FINALIZADO</h3>
+                        </div>
+                    </section>
+
+                    <footer>
+                        <div class="fecha-emision">
+                            <p>Emitido el <span id="displayFecha">09 de abril de 2026</span></p>
+                        </div>
+                        <div class="firmas-container">
+                            <div class="firma-box">
+                                <div class="linea-firma"></div>
+                                <p>Firma Autorizada</p>
+                            </div>
+                            <div class="sello-oficial">
+                                <div class="sello-inner">CERTIFICADO OFICIAL</div>
+                            </div>
+                            <div class="firma-box">
+                                <div class="linea-firma"></div>
+                                <p>Sello de Institución</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cert-script.js"></script>
+</body>
+</html>

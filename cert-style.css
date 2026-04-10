@@ -1,0 +1,142 @@
+:root {
+    --gold-dark: #b8860b;
+    --navy: #1a2a6c;
+    --paper-white: #ffffff;
+    --text-dark: #222;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Panel Administrativo (Responsivo) */
+.admin-panel {
+    width: 90%;
+    max-width: 800px;
+    background: #fff;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-group { display: flex; flex-direction: column; text-align: left; }
+.input-group label { font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: var(--navy); }
+input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: sans-serif; }
+
+.btn-download {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* DISEÑO DEL CERTIFICADO (ELÁSTICO Y PROPORCIONAL) */
+#certificado-viewport {
+    width: 95%;
+    max-width: 297mm; /* Ancho A4 Landscape */
+    aspect-ratio: 297 / 210; /* Bloquea la proporción de diploma */
+    margin-bottom: 40px;
+}
+
+.certificado-canvas {
+    background-color: var(--paper-white);
+    width: 100%;
+    height: 100%;
+    border: 3.5vw solid var(--navy); /* Borde elástico */
+    box-sizing: border-box;
+    padding: 1vw;
+}
+
+.border-gold {
+    border: 0.5vw solid var(--gold-dark);
+    height: 100%;
+    padding: 4%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.titulo-principal {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    color: var(--navy);
+    margin: 0;
+    letter-spacing: 0.2rem;
+}
+
+#displayNombre {
+    font-family: 'Pinyon Script', cursive;
+    font-size: clamp(2.5rem, 9vw, 5.5rem);
+    color: var(--gold-dark);
+    margin: 2vh 0;
+}
+
+#displayCurso {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 3.5vw, 1.8rem);
+    color: #333;
+}
+
+.txt-light { font-style: italic; font-size: clamp(0.7rem, 2vw, 1.1rem); color: #555; }
+
+/* Firmas y Sello */
+.firmas-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 3vh;
+}
+
+.linea-firma { width: 15vw; border-top: 2px solid #333; margin-bottom: 5px; }
+.firma-box p { font-size: clamp(0.6rem, 1.5vw, 0.9rem); margin: 0; font-weight: bold; }
+
+.sello-oficial {
+    width: 8vw;
+    height: 8vw;
+    border: 3px double var(--gold-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-15deg);
+    opacity: 0.7;
+}
+
+.sello-inner { font-size: clamp(0.4rem, 1vw, 0.7rem); color: var(--gold-dark); font-weight: bold; }
+
+/* REGLAS PARA IMPRESIÓN (PDF) */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; padding: 0; }
+    #certificado-viewport {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        aspect-ratio: auto;
+    }
+    .certificado-canvas { border: 15px solid var(--navy) !important; padding: 10px !important; }
+    .border-gold { border: 2px solid var(--gold-dark) !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
